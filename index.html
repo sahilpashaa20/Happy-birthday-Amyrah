@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff1493">
+<title>Amyrah ❤️ I Miss You - Perfect Responsive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a40);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#starsCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+.luxury-card {
+    max-width: 95vw;
+    width: 400px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: float 6s ease-in-out infinite;
+    z-index: 10;
+    position: relative;
+    margin: 20px auto;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    background: linear-gradient(45deg, #ff1493, #ffb6c1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    text-shadow: 0 0 30px rgba(255, 20, 147, 0.7);
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: #ffb6c1;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+.i-miss-you {
+    font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+    color: #ff69b4;
+    font-weight: 600;
+    margin: 15px 0;
+    padding: 15px 25px;
+    background: rgba(255, 105, 180, 0.2);
+    border-radius: 25px;
+    border: 2px solid rgba(255, 105, 180, 0.4);
+    animation: missPulse 2.5s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+}
+
+@keyframes missPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.love-box {
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    line-height: 1.6;
+    background: rgba(255, 182, 193, 0.15);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 15px 0;
+    border-left: 4px solid #ff1493;
+    max-height: 35vh;
+    overflow-y: auto;
+}
+
+.hinglish {
+    color: #ff69b4;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.countdown {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: #ffd700;
+    margin: 15px 0;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+    min-height: 50px;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(255, 20, 147, 0.6);
+}
+
+#typing {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    min-height: 2.5rem;
+    margin: 20px 0;
+    font-weight: 300;
+}
+
+.layer { 
+    display: none; 
+}
+.layer.active { 
+    display: block; 
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+    position: fixed;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: #ff1493;
+    pointer-events: none;
+    z-index: 5;
+    animation: heartFloat 6s linear infinite;
+}
+
+@keyframes heartFloat {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-30vh) rotate(720deg); opacity: 0; }
+}
+
+/* Controls */
+.controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+    padding: 10px;
+}
+
+.music-toggle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+    transition: all 0.3s ease;
+}
+
+.music-toggle:hover, .music-toggle:active {
+    transform: scale(1.1);
+}
+
+/* Hide controls on desktop */
+@media (min-width: 768px) {
+    .controls { display: none; }
+    .luxury-card { width: 420px; padding: 40px; }
+}
+
+/* Mobile specific */
+@media (max-width: 480px) {
+    body { padding: 10px; }
+    .luxury-card { 
+        width: 95vw; 
+        padding: 25px 20px; 
+        margin: 10px;
+    }
+    .love-box { max-height: 30vh; }
+}
+</style>
+</head>
+
+<body>
+<canvas id="starsCanvas"></canvas>
+
+<div class="luxury-card">
+    <!-- Layer 1: Intro -->
+    <div id="intro" class="layer active">
+        <h1>Amyrah</h1>
+        <div class="subtitle">My Love 💕</div>
+        <div id="typing"></div>
+        <div class="i-miss-you">I Miss You So Much! 😘</div>
+        <div class="countdown" id="countdown"></div>
+    </div>
+
+    <!-- Layer 2: Birthday -->
+    <div id="birthday" class="layer">
+        <h1>Happy Birthday 🎂</h1>
+        <div class="subtitle">My Love Amyrah</div>
+        <div class="love-box">
+            <div>Today is your special day my love! 🎈</div>
+            <div class="hinglish">Sach bolun to tum meri life ki sabse beautiful feeling ho</div>
+            <div>Your smile makes my whole world light up 💖</div>
+            <div class="hinglish">Aur tumhare bina meri life thodi incomplete lagti hai</div>
+            <div class="i-miss-you">Main tumhe bohot miss kar raha hun! 😍</div>
+        </div>
+        <button onclick="showMyLove()">See My Heart ❤️</button>
+    </div>
+
+    <!-- Layer 3: Love -->
+    <div id="love" class="layer">
+        <h1>I Love You</h1>
+        <div class="subtitle">Amyrah Forever 💍</div>
+        <div class="i-miss-you">Missing You Every Moment! 💕</div>
+        <div class="love-box">
+            <div><strong>You are:</strong></div>
+            <div>• My first love</div>
+            <div>• My biggest happiness</div>
+            <div>• My most beautiful dream</div>
+            <div class="hinglish">Tum meri life ki sabse special person ho</div>
+            <div style="font-size: clamp(1.2rem, 3.5vw, 1.4em); margin-top: 15px; color: #ffb6c1;">
+                Happy Birthday My Love! 🎉✨
+            </div>
+        </div>
+        <button onclick="celebrateLove()">Celebrate Together! 🎊</button>
+    </div>
+</div>
+
+<div class="controls">
+    <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">🎵</button>
+</div>
+
+<script>
+// Stars Animation - FIXED
+const canvas = document.getElementById("starsCanvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let stars = [];
+for(let i = 0; i < 120; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.5,
+        s: Math.random() * 0.4 + 0.1
+    });
+}
+
+function animateStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 182, 193, ${star.r * 0.8})`;
+        ctx.fill();
+        star.y += star.s;
+        if(star.y > canvas.height) star.y = 0;
+        star.x += Math.sin(Date.now() * 0.001 + star.y) * 0.2;
+    });
+    requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// Hearts Rain
+const hearts = ['💖', '💕', '💗', '❤️', '💝'];
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = hearts[Math.floor(Math.random() * 5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 400);
+
+// Layer Control
+function showLayer(id) {
+    document.querySelectorAll(".layer").forEach(l => l.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+// Typing Effect
+let i = 0;
+const romanticTexts = [
+    "Amyrah... I made this just for you 💕",
+    "Main tumhe bohot miss kar raha hun ❤️",
+    "Happy Birthday My Love! 🎂✨"
+];
+let txtIndex = 0;
+
+function typeRomantic() {
+    const typingEl = document.getElementById("typing");
+    if (i < romanticTexts[txtIndex].length) {
+        typingEl.innerHTML += romanticTexts[txtIndex][i];
+        i++;
+        setTimeout(typeRomantic, 80);
+    } else {
+        setTimeout(() => {
+            if (txtIndex < romanticTexts.length - 1) {
+                txtIndex++;
+                i = 0;
+                typingEl.innerHTML = '';
+                setTimeout(typeRomantic, 600);
+            } else {
+                setTimeout(() => {
+                    showLayer("birthday");
+                    startCountdown();
+                }, 1500);
+            }
+        }, 1500);
+    }
+}
+
+// Countdown
+function startCountdown() {
+    const countdownEl = document.getElementById("countdown");
+    let count = 5;
+    const timer = setInterval(() => {
+        countdownEl.textContent = `Starting in ${count}... 💖`;
+        count--;
+        if (count < 0) {
+            clearInterval(timer);
+            countdownEl.style.display = 'none';
+        }
+    }, 800);
+}
+
+// Navigation
+function showMyLove() {
+    showLayer("love");
+    confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+    });
+}
+
+function celebrateLove() {
+    // Epic Celebration
+    for(let i = 0; i < 8; i++) {
+        setTimeout(() => {
+            confetti({
+                particleCount: 150,
+                spread: 90,
+                origin: { 
+                    x: Math.random() * 0.8 + 0.1, 
+                    y: Math.random() * 0.4 + 0.2 
+                }
+            });
+        }, i * 250);
+    }
+    // Heart Storm
+    for(let i = 0; i < 50; i++) {
+        setTimeout(() => createHeart(), i * 100);
+    }
+}
+
+// Music Toggle (Silent - Visual Only)
+function toggleMusic() {
+    const btn = document.getElementById("musicToggle");
+    btn.textContent = btn.textContent === '🎵' ? '🔇' : '🎵';
+    btn.style.background = btn.textContent === '🔇' ? 
+        'linear-gradient(45deg, #666, #999)' : 
+        'linear-gradient(45deg, #ff1493, #ff69b4)';
+}
+
+// Touch/Swipe Support
+let startY = 0;
+document.addEventListener('touchstart', (e) => {
+    startY = e.touches[0].clientY;
+});
+
+document.addEventListener('touchend', (e) => {
+    const endY = e.changedTouches[0].clientY;
+    const diff = startY - endY;
+    if (Math.abs(diff) > 50) {
+        if (diff > 0 && document.getElementById('birthday').classList.contains('active')) {
+            showMyLove();
+        }
+    }
+});
+
+// PWA Support
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('data:text/javascript;base64,...');
+}
+
+// Start Everything
+typeRomantic();
+</script>
+</body>
+</html>
